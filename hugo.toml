@@ -89,9 +89,9 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 # =============================================================================
 [params]
   subtitle = '风岚'                            # 副标题（侧栏站点名下方、顶栏标题提示）
-  description = '雨是神的烟花'                  # 站点默认描述（SEO、分享卡片）
+  description = '风起微岚，记录日常与折腾笔记'  # 站点默认描述（SEO、分享卡片）
   primaryColor = '#DF9193'                     # 主题主色
-  favicon = '/hero/avatar.png'
+  favicon = '/hero/avatar.jpg'
   defaultCover = '/hero/tt3.png'               # 文章默认头图（无 cover 时使用）
   math = false                                 # 默认关闭；单篇 front matter 写 math: true 启用构建时 KaTeX 渲染
   postIndent = true                            # 文章/关于页正文首行缩进 2em（单篇可写 indent: false 关闭）
@@ -113,8 +113,8 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 
   # --- 追番页（Bilibili 追番列表，构建时拉取 data/bangumi.json）---
   [params.bangumi]
-    enable = false                            # 原作者 Bilibili UID 已移除，暂无替换，不拉取追番
-    vmid = ''                                 # 留空且 enable=false 时构建写入空数据
+    enable = true                             # 是否启用追番页与构建时数据拉取
+    vmid = '3691003565312954'                 # Bilibili 用户 UID（追番列表需空间公开）
     quote = '生命不息，追番不止！'              # 页面引言
 
   # --- Excalidraw 画板文章（content/excalidraw/<slug>/index.md + *.excalidraw）---
@@ -129,9 +129,9 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
   # --- 侧栏 / 关于页作者信息 ---
   [params.author]
     name = '风岚'
-    avatar = '/hero/avatar.png'
-    statusEmoji = '🌸'     # 头像角标
-    statusMessage = '发呆ing...'
+    avatar = '/hero/avatar.jpg'
+    statusEmoji = '🍃'     # 头像角标
+    statusMessage = '在线折腾中...'
 
   # --- 首页 Hero 大图 / 视频轮播 ---
   # 媒体文件放在 static/hero/，此处写 URL 路径（以 / 开头）
@@ -176,8 +176,8 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 
   # --- 页脚 ---
   [params.footer]
-    since = 2024           # 版权起始年
-    runtimeSince = '2024-01-01'   # 站点运行倒计时起点（YYYY-MM-DD）
+    since = 2026           # 版权起始年
+    runtimeSince = '2026-12-17'   # 站点运行倒计时起点（YYYY-MM-DD）
     # 原主题作者的萌ICP备案（萌ICP备20260258号）已移除，暂无本站备案号
     icp = ''
 
@@ -226,8 +226,8 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
       label = '--- 主域名 ---'
       lines = ['blog.fengl.xyz']
     [[params.notice.sections]]
-      label = '--- 这是公告 ---'
-      lines = ['公告在配置文件中修改哦']
+      label = '--- 站点公告 ---'
+      lines = ['欢迎来到风岚的小站，记录日常与折腾笔记。']
 
   # --- 侧栏 / Hero 社交图标（icon 为 Iconify 图标名）---
   [[params.social]]
@@ -240,10 +240,15 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
     link = 'https://www.travellings.cn/go.html'
     icon = 'ri:train-line'
     color = '#8cb1b3'
+  [[params.social]]
+    name = 'Bilibili'
+    link = 'https://space.bilibili.com/3691003565312954'
+    icon = 'ri:bilibili-line'
+    color = '#fb7299'
 
   # --- 归档 / 标签页 ECharts 图表 ---
   [params.charts]
-    archivesStartMonth = '2024-03'   # 归档图起始月份
+    archivesStartMonth = '2026-12'   # 归档图起始月份
     tagsChartLength = 10             # 标签图显示 Top N
 
   # --- 文章页底部赞助按钮 ---
@@ -304,7 +309,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
   # --- 顶栏标题 ---
   [params.navbar]
     titleParts = ['风岚']            # 顶栏主标题分段（可产生动画效果）
-    subTitle = '雨是神的烟花'
+    subTitle = '风起微岚，记录日常与折腾笔记'
     offset = 0
 
     # 移动端下滑隐藏顶栏（默认首页不生效，设 includeHome = true 则全站含首页生效）
@@ -395,7 +400,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 # --- 音乐播放器（APlayer + Meting.js）---
   # enable：是否显示播放器；单页可在 front matter 写 musicPlayer: false 关闭
   [params.music]
-    enable = true
+    enable = false            # 站长使用波点音乐，Meting.js 暂不支持
     position = 'right'        # left | right，按钮默认停靠左下或右下
     
     # apis：按顺序尝试，前一个不可用时自动切换下一个，默认不需要动

@@ -3,14 +3,17 @@
 title: "关于我"
 layout: "about"
 cover: "/hero/hero-2.png"
-date: 2026-06-05
+date: 2026-12-17
 tocStartLevel: 2
 tocEndLevel: 3
 ---
 
+### 你好
 
-### 关于本站
-这里就是网站的关于页面啦，你可以在这里写一些话来介绍你自己，也可以写一些互换友链的规则，总之，写你想写的，说你想说的，做你想做的，加油，你是最棒的！
+这里是风岚的小站，地址是 [blog.fengl.xyz](https://blog.fengl.xyz/)。
 
-### 提一句
-以防你不知道怎么修改本页内容，该页面位置在`\content`文件夹下方`about.md`文件内哦，记得修改我哦
+站点在 2026 年 12 月 17 日上线，用 Hugo 写成，部署在 Cloudflare Pages。我想在这里记下日常的想法、折腾时的笔记，以及那些值得留下来的小事。
+
+### 打个招呼
+
+我平时在 [Bilibili](https://space.bilibili.com/3691003565312954) 上。路过的话，也欢迎到[留言页](/comment/)说一声你好。

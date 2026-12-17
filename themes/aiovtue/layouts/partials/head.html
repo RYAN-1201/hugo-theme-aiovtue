@@ -8,7 +8,11 @@
 <meta name="sakura-signature-script" content="{{ `/signature/signature.js` | relURL }}">
 {{- end -}}
 {{- $favicon := .Site.Params.favicon | default `/favicon.png` -}}
-<link rel="icon" href="{{ $favicon | relURL }}" type="image/png">
+{{- $faviconType := "image/png" -}}
+{{- if or (hasSuffix $favicon ".jpg") (hasSuffix $favicon ".jpeg") -}}
+  {{- $faviconType = "image/jpeg" -}}
+{{- end -}}
+<link rel="icon" href="{{ $favicon | relURL }}" type="{{ $faviconType }}">
 {{- partial "loader-head.html" . -}}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else if eq .Kind "404" }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
