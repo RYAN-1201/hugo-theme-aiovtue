@@ -1,6 +1,6 @@
 {{- $loader := .Site.Params.loader | default dict -}}
 {{- if default true $loader.enable -}}
-{{- $primary := .Site.Params.primaryColor | default "#DF9193" -}}
+{{- $primary := .Site.Params.primaryColor | default "#4A89F3" -}}
 {{- $avatar := .Site.Params.author.avatar | default (.Site.Params.favicon | default `/favicon.png`) -}}
 {{- $loaderText := .Site.Title -}}
 {{- $minShow := 480 -}}

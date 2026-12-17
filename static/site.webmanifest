@@ -4,7 +4,7 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#DF9193",
+  "theme_color": "#4A89F3",
   "icons": [
     {
       "src": "/hero/avatar.jpg",

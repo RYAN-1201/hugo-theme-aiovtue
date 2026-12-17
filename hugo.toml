@@ -91,7 +91,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
   subtitle = '风岚'                            # 副标题（侧栏站点名下方、顶栏标题提示）
   description = '风起微岚，记录日常与折腾笔记'  # 站点默认描述（SEO、分享卡片）
   keywords = '风岚,个人博客,日常记录,折腾笔记'
-  primaryColor = '#DF9193'                     # 主题主色
+  primaryColor = '#4A89F3'                     # 主题主色（头像帽衫蓝）
   favicon = '/hero/avatar.jpg'
   defaultCover = '/hero/tt3.png'               # 文章默认头图（无 cover 时使用）
   math = false                                 # 默认关闭；单篇 front matter 写 math: true 启用构建时 KaTeX 渲染
@@ -236,11 +236,6 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
     link = '/index.xml'  # Hugo 默认 RSS 路径
     icon = 'ri:rss-line'
     color = 'orange'
-  [[params.social]]
-    name = 'Travelling'
-    link = 'https://www.travellings.cn/go.html'
-    icon = 'ri:train-line'
-    color = '#8cb1b3'
   [[params.social]]
     name = 'Bilibili'
     link = 'https://space.bilibili.com/3691003565312954'

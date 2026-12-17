@@ -56,7 +56,12 @@
 html.dark {
   --va-c-bg-light: #202127;
   --va-c-bg-dark: #1a1a1a;
-  --va-c-link: #e5a7a9;
+  --va-c-primary: #6CA6FF;
+  --va-c-primary-rgb: 108, 166, 255;
+  --va-c-primary-light: #93C5FD;
+  --va-c-primary-lighter: #BFDBFE;
+  --va-c-primary-dark: #3B82F6;
+  --va-c-link: #93C5FD;
   --sakura-color-background: #1a1a1a;
   --sakura-color-text: #e8e8e8;
   --sakura-color-text-muted: #a8a8a8;
@@ -2087,7 +2092,7 @@ html.dark .notice-board-wrap__notice { border-color: var(--sakura-color-divider)
   width: 1em;
   height: 1em;
   font-size: 1.05em;
-  color: color-mix(in srgb, var(--sakura-color-primary) 72%, #f08a8a);
+  color: color-mix(in srgb, var(--sakura-color-primary) 72%, #6CA6FF);
 }
 
 .home-list-random-sidebar__list {
@@ -2167,7 +2172,7 @@ html.dark .notice-board-wrap__notice { border-color: var(--sakura-color-divider)
   width: 1em;
   height: 1em;
   font-size: 1.05em;
-  color: color-mix(in srgb, var(--sakura-color-primary) 72%, #ff8787);
+  color: color-mix(in srgb, var(--sakura-color-primary) 72%, #60A5FA);
 }
 
 .home-list-archive-heatmap {

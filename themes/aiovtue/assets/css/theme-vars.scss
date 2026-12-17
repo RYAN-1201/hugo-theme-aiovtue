@@ -1,12 +1,12 @@
 // 由 head.html 经 ExecuteAsTemplate 注入 hugo.toml 中的 primaryColor
-$primary: {{ .Site.Params.primaryColor | default "#DF9193" }};
+$primary: {{ .Site.Params.primaryColor | default "#4A89F3" }};
 
 :root {
   --va-c-primary: #{$primary};
   --va-c-primary-rgb: #{red($primary)}, #{green($primary)}, #{blue($primary)};
-  --va-c-primary-light: #{lighten($primary, 5%)};
-  --va-c-primary-lighter: #{lighten($primary, 10%)};
-  --va-c-primary-dark: #{darken($primary, 8%)};
+  --va-c-primary-light: #6CA6FF;
+  --va-c-primary-lighter: #93C5FD;
+  --va-c-primary-dark: #2563EB;
   --va-c-brand: var(--va-c-primary);
   --va-c-link: var(--va-c-primary-dark);
 }

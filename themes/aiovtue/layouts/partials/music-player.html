@@ -1,6 +1,6 @@
 {{- if partial "music-enabled.html" . -}}
 {{- $music := .Site.Params.music -}}
-{{- $theme := .Site.Params.primaryColor | default "#DF9193" -}}
+{{- $theme := .Site.Params.primaryColor | default "#4A89F3" -}}
 {{- $apis := $music.apis | default slice -}}
 {{- if not $apis -}}
   {{- with $music.api -}}

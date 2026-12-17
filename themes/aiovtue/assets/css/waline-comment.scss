@@ -18,8 +18,8 @@
   --wl-reply-avatar-gap: 10px;
   --wl-comment-collapse-lines: 5;
 
-  --waline-theme-color: var(--sakura-color-primary, #fe9500);
-  --waline-active-color: var(--va-c-primary-dark, #e68600);
+  --waline-theme-color: var(--sakura-color-primary, #4A89F3);
+  --waline-active-color: var(--va-c-primary-dark, #2563EB);
   --waline-color: var(--wl-comment-text);
   --waline-bg-color: var(--wl-comment-card-bg);
   --waline-bg-color-light: var(--wl-comment-input-bg);
@@ -29,7 +29,7 @@
   --waline-badge-color: var(--wl-comment-badge-bg);
   --waline-info-color: var(--wl-comment-muted);
   --waline-info-bg-color: color-mix(in srgb, var(--wl-comment-muted) 12%, transparent);
-  --waline-bg-color-hover: color-mix(in srgb, var(--sakura-color-primary, #fe9500) 8%, var(--wl-comment-input-bg));
+  --waline-bg-color-hover: color-mix(in srgb, var(--sakura-color-primary, #4A89F3) 8%, var(--wl-comment-input-bg));
   --waline-box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
 
   * {
@@ -70,7 +70,7 @@
     box-shadow: 0 0 0 1px var(--wl-comment-input-border);
 
     &:hover {
-      color: var(--sakura-color-primary, #fe9500);
+      color: var(--sakura-color-primary, #4A89F3);
     }
   }
 
@@ -215,15 +215,15 @@
   }
 
   .wl-footer .wl-btn.primary {
-    background: var(--sakura-color-primary, #fe9500);
-    border-color: var(--sakura-color-primary, #fe9500);
+    background: var(--sakura-color-primary, #4A89F3);
+    border-color: var(--sakura-color-primary, #4A89F3);
     color: #fff;
   }
 
   .wl-footer .wl-btn.primary:hover,
   .wl-footer .wl-btn.primary:active {
-    background: var(--va-c-primary-dark, #e68600);
-    border-color: var(--va-c-primary-dark, #e68600);
+    background: var(--va-c-primary-dark, #2563EB);
+    border-color: var(--va-c-primary-dark, #2563EB);
     color: #fff;
   }
 
@@ -244,7 +244,7 @@
 
     &:hover,
     &.active {
-      color: var(--sakura-color-primary, #fe9500);
+      color: var(--sakura-color-primary, #4A89F3);
     }
   }
 
@@ -308,7 +308,7 @@
   .wl-emoji-popup .wl-tab.active {
     border-color: var(--wl-comment-input-border);
     background: var(--wl-comment-card-bg);
-    color: var(--sakura-color-primary, #fe9500);
+    color: var(--sakura-color-primary, #4A89F3);
   }
 
   .wl-gif-popup {
@@ -337,7 +337,7 @@
     outline: none;
 
     &:focus {
-      border-color: var(--sakura-color-primary, #fe9500);
+      border-color: var(--sakura-color-primary, #4A89F3);
     }
   }
 
@@ -486,7 +486,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(--sakura-color-primary, #fe9500);
+      color: var(--sakura-color-primary, #4A89F3);
     }
   }
 
@@ -571,13 +571,13 @@
     }
 
     &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--sakura-color-primary, #fe9500) 10%, var(--wl-comment-input-bg));
-      color: var(--sakura-color-primary, #fe9500);
+      background: color-mix(in srgb, var(--sakura-color-primary, #4A89F3) 10%, var(--wl-comment-input-bg));
+      color: var(--sakura-color-primary, #4A89F3);
     }
 
     &:disabled {
-      background: color-mix(in srgb, var(--sakura-color-primary, #fe9500) 14%, var(--wl-comment-input-bg));
-      color: var(--sakura-color-primary, #fe9500);
+      background: color-mix(in srgb, var(--sakura-color-primary, #4A89F3) 14%, var(--wl-comment-input-bg));
+      color: var(--sakura-color-primary, #4A89F3);
       opacity: 1;
       cursor: default;
     }
@@ -597,8 +597,8 @@
     cursor: pointer;
 
     &:hover {
-      border-color: var(--sakura-color-primary, #fe9500);
-      color: var(--sakura-color-primary, #fe9500);
+      border-color: var(--sakura-color-primary, #4A89F3);
+      color: var(--sakura-color-primary, #4A89F3);
     }
   }
 
@@ -669,10 +669,10 @@
   }
 
   a {
-    color: var(--sakura-color-primary, #fe9500);
+    color: var(--sakura-color-primary, #4A89F3);
 
     &:hover {
-      color: var(--va-c-primary-dark, #e68600);
+      color: var(--va-c-primary-dark, #2563EB);
     }
   }
 }

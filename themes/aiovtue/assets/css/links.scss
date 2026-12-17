@@ -506,18 +506,18 @@ html.dark .links-preview-group--simple {
 }
 
 .friend-link-notice {
-  --notice-accent: #c9a0dc;
-  --notice-accent-deep: #9b7bb8;
-  --notice-title: #e07a96;
+  --notice-accent: #93C5FD;
+  --notice-accent-deep: #4A89F3;
+  --notice-title: #2563EB;
 
   width: 100%;
   box-sizing: border-box;
 }
 
 html.dark .friend-link-notice {
-  --notice-accent: #9b7bb8;
-  --notice-accent-deep: #b89fd0;
-  --notice-title: #f0a8bc;
+  --notice-accent: #93C5FD;
+  --notice-accent-deep: #6CA6FF;
+  --notice-title: #93C5FD;
 }
 
 .friend-link-notice__header {
@@ -658,12 +658,12 @@ html.dark .friend-link-notice__subtitle {
   padding: 16px 14px 16px 18px;
   border-radius: 0 12px 12px 0;
   border-left: 4px solid var(--notice-accent-deep);
-  background: rgba(245, 240, 250, 0.88);
+  background: rgba(239, 246, 255, 0.88);
 }
 
 html.dark .friend-link-rules {
-  background: rgba(36, 34, 44, 0.95);
-  border-left-color: #b89fd0;
+  background: rgba(15, 28, 48, 0.95);
+  border-left-color: #6CA6FF;
 }
 
 .friend-link-rules__plus {
