@@ -1,4 +1,8 @@
-{{- $group := index (hugo.Data.links.linkGroups | default slice) 0 -}}
+{{- $groups := hugo.Data.links.linkGroups | default slice -}}
+{{- $group := dict -}}
+{{- if gt (len $groups) 0 -}}
+  {{- $group = index $groups 0 -}}
+{{- end -}}
 {{- $links := $group.links | default slice -}}
 {{- if gt (len $links) 0 -}}
 <div class="sakura-toc sakura-post-sidebar-links">

@@ -29,10 +29,10 @@
 # =============================================================================
 
 # 站点正式访问地址（影响 sitemap、RSS、分享链接等绝对 URL，部署前务必与真实域名一致）
-baseURL = 'https://daily.yybb.us/'
+baseURL = 'https://fengl.xyz/'
 locale = 'zh-cn'
 defaultContentLanguage = 'zh'
-title = 'AIOVTUE-雪'          # 站点名称（浏览器标题、页脚版权等）
+title = '风岚'                # 站点名称（浏览器标题、页脚版权等）
 theme = 'aiovtue'           # 主题目录：themes/aiovtue/
 hasCJKLanguage = true      # 启用中文分词（搜索、摘要等）
 enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layouts/robots.txt）
@@ -88,7 +88,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 # 站点参数（主题通过 .Site.Params 读取）
 # =============================================================================
 [params]
-  subtitle = '雪'                              # 副标题（首页标题后缀）
+  subtitle = '风岚'                            # 副标题（侧栏站点名下方、顶栏标题提示）
   description = '雨是神的烟花'                  # 站点默认描述（SEO、分享卡片）
   primaryColor = '#DF9193'                     # 主题主色
   favicon = '/hero/avatar.png'
@@ -113,8 +113,8 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 
   # --- 追番页（Bilibili 追番列表，构建时拉取 data/bangumi.json）---
   [params.bangumi]
-    enable = true                             # 是否启用追番页与构建时数据拉取
-    vmid = '334423445'                        # Bilibili 用户 UID（追番列表需空间公开）
+    enable = false                            # 原作者 Bilibili UID 已移除，暂无替换，不拉取追番
+    vmid = ''                                 # 留空且 enable=false 时构建写入空数据
     quote = '生命不息，追番不止！'              # 页面引言
 
   # --- Excalidraw 画板文章（content/excalidraw/<slug>/index.md + *.excalidraw）---
@@ -128,7 +128,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 
   # --- 侧栏 / 关于页作者信息 ---
   [params.author]
-    name = '作者名称'
+    name = '风岚'
     avatar = '/hero/avatar.png'
     statusEmoji = '🌸'     # 头像角标
     statusMessage = '发呆ing...'
@@ -146,7 +146,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
     lineOpacityDark = 0.1
 
   [params.hero]
-    title = 'AIOVTUE'
+    title = '风岚'
     # motto：关闭一言时显示的格言；字符串=固定一句，数组=每次随机一条（打字机效果同一言）
     motto = [
       '雨是神的烟花',
@@ -178,7 +178,8 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
   [params.footer]
     since = 2024           # 版权起始年
     runtimeSince = '2024-01-01'   # 站点运行倒计时起点（YYYY-MM-DD）
-    icp = '<a href="https://icp.gov.moe/?keyword=20260258" target="_blank" rel="noopener">萌ICP备20260258号</a>'
+    # 原主题作者的萌ICP备案（萌ICP备20260258号）已移除，暂无本站备案号
+    icp = ''
 
 # --- 首页公告栏（右侧域名列表）---
   # --- 首页文章列表布局 ---
@@ -223,7 +224,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
     rotateInterval = 5000  # 左侧随机文章轮播间隔（毫秒）
     [[params.notice.sections]]
       label = '--- 主域名 ---'
-      lines = ['daily.yybb.us', 'day.yybb.us']
+      lines = ['fengl.xyz']
     [[params.notice.sections]]
       label = '--- 这是公告 ---'
       lines = ['公告在配置文件中修改哦']
@@ -234,21 +235,6 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
     link = '/index.xml'  # Hugo 默认 RSS 路径
     icon = 'ri:rss-line'
     color = 'orange'
-  [[params.social]]
-    name = 'GitHub'
-    link = 'https://github.com/AIOVTUE'
-    icon = 'ri:github-line'
-    color = '#6e5494'
-  [[params.social]]
-    name = '微信公众号'
-    link = '/hero/wxgzh.png'
-    icon = 'ri:wechat-2-line'
-    color = '#1AAD19'
-  [[params.social]]
-    name = 'E-Mail'
-    link = 'mailto:x@yybb.us'
-    icon = 'ri:mail-line'
-    color = '#8E71C1'
   [[params.social]]
     name = 'Travelling'
     link = 'https://www.travellings.cn/go.html'
@@ -262,17 +248,9 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 
   # --- 文章页底部赞助按钮 ---
   [params.sponsor]
-    enable = true
+    enable = false                            # 原作者支付宝/微信收款码已移除，暂无替换
     title = '我很可爱，请给我钱！'
     description = '我很可爱哦，可以给我点钱钱嘛~'
-    [[params.sponsor.methods]]
-      name = '支付宝'
-      url = '/img/zfb.png'
-      color = '#00A3EE'
-    [[params.sponsor.methods]]
-      name = '微信支付'
-      url = '/img/weix.png'
-      color = '#2DC100'
 
   # --- 文章版权声明（CC 协议）---
   [params.license]
@@ -325,7 +303,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 
   # --- 顶栏标题 ---
   [params.navbar]
-    titleParts = ['AIOVTUE-', '雪']   # 顶栏主标题分段（可产生动画效果）
+    titleParts = ['风岚']            # 顶栏主标题分段（可产生动画效果）
     subTitle = '雨是神的烟花'
     offset = 0
 
