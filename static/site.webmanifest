@@ -1,0 +1,14 @@
+{
+  "name": "风岚",
+  "short_name": "风岚",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#DF9193",
+  "icons": [
+    {
+      "src": "/hero/avatar.jpg",
+      "type": "image/jpeg"
+    }
+  ]
+}

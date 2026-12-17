@@ -54,7 +54,7 @@
   </div>
   {{- with .Site.Params.hero.playerUrl -}}
   <button type="button" class="sakura-hero__player" id="hero-player-btn" aria-label="播放视频" data-player-url="{{ . | relURL }}">
-    <img class="sakura-player sakura-loop-fly" id="hero-player-icon" src="{{ `img/hero-player-play.png` | relURL }}" data-play-src="{{ `img/hero-player-play.png` | relURL }}" data-pause-src="{{ `img/hero-player-pause.png` | relURL }}" alt="" width="32" height="32" decoding="async">
+    <img class="sakura-player sakura-loop-fly" id="hero-player-icon" src="{{ `img/hero-player-play.png` | relURL }}" data-play-src="{{ `img/hero-player-play.png` | relURL }}" data-pause-src="{{ `img/hero-player-pause.png` | relURL }}" alt="播放" width="32" height="32" decoding="async">
   </button>
   {{- end -}}
 </section>

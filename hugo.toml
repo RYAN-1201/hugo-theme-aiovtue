@@ -90,6 +90,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 [params]
   subtitle = '风岚'                            # 副标题（侧栏站点名下方、顶栏标题提示）
   description = '风起微岚，记录日常与折腾笔记'  # 站点默认描述（SEO、分享卡片）
+  keywords = '风岚,个人博客,日常记录,折腾笔记'
   primaryColor = '#DF9193'                     # 主题主色
   favicon = '/hero/avatar.jpg'
   defaultCover = '/hero/tt3.png'               # 文章默认头图（无 cover 时使用）
