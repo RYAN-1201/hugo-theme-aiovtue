@@ -3,6 +3,9 @@
 {{ $filterKey := .FilterKey | default "" }}
 {{ $hidden := .Hidden | default false }}
 <div class="sakura-timeline"{{ with .Id }} id="{{ . }}"{{ end }}>
+  {{ if not $pages }}
+  <p class="sakura-timeline__empty">暂无文章。</p>
+  {{ else }}
   {{ range ($pages.GroupByDate "2006") }}
   <section class="sakura-timeline__year" data-year="{{ .Key }}" id="archive-year-{{ .Key }}">
     <h2>{{ .Key }}</h2>
@@ -35,5 +38,6 @@
     </div>
     {{ end }}
   </section>
+  {{ end }}
   {{ end }}
 </div>
