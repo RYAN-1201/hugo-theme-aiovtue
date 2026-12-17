@@ -10,37 +10,41 @@ tocEndLevel: 3
 
 ### 我是谁
 
-你好，我是风岚，英文里一般写成 FengLan。网上如果先搜到我，多半是 GitHub 账号 [RYAN-1201](https://github.com/RYAN-1201)。
+你好，我是风岚，英文就写 FengLan。网上要是先搜到我，多半是 GitHub 账号 [RYAN-1201](https://github.com/RYAN-1201)。
 
-这里不是简历，也不是人设页。我更想留一块自己的地方：技术上绕过的弯、觉得好用的小工具、偶尔追的番，还有那些丢进聊天记录就再也翻不出来的想法。信息刷得再快，隔两天也接不上。写下来，至少以后的我还能找到。名字就用风岚，博客叫风岚の博客。一个人的站点，叫法简单一点就好，不必再起一层。
+这个页面没什么特别的，就是打个招呼。我平时话不多，但碰到想折腾的东西会自己上手。有想法就写个小工具，或者把开源项目再往前推一推。现在在维护的 [Mi Health Pro](https://github.com/RYAN-1201/mi-health-pro) 就是这么来的。
 
-### 折腾些什么
+博客叫 [风岚の博客](https://blog.fengl.xyz/)。名字就这么定了，简单，好记，也不用再想一层。
 
-平时围着这些事转：
+### 平时折腾啥
 
-- **Web 和静态站点。** 这个博客用 Hugo 写，主题是 [hugo-theme-aiovtue](https://github.com/AIOVTUE/hugo-theme-aiovtue)，再按自己的习惯改过一圈。
-- **Cloudflare。** 站点放在 Pages 上。国内打开有时偏慢，就用 Worker 做路由，再挂一条优选 CNAME，把延迟尽量压到能接受的范围。
-- **域名和小工具。** 能写成脚本或小项目的，我不想每次都手工重来一遍。
-- **日常设备。** 电脑是 Windows，手机是 iPhone。听歌用波点音乐，所以博客里没有再塞一个内嵌播放器，页面干净一点更好。
-- **B 站。** 我常在 [这里](https://space.bilibili.com/3691003565312954) 看番。看过的记录会同步到博客的追番页，不必另开一份清单。
+主要就这几样：
 
-开源这边，我在维护 [Mi Health Pro](https://github.com/RYAN-1201/mi-health-pro)。进度、踩坑和后面想做的事，会写在博客里，不再只丢在仓库的提交说明中。
+- Web 前端和静态站点。这个站用 Hugo 搭的，主题是 [hugo-theme-aiovtue](https://github.com/AIOVTUE/hugo-theme-aiovtue)，后面又按自己的习惯改了一圈。
+- Cloudflare。页面放在 Pages 上。国内打开要是慢，就用 Worker 做路由，再配一条优选 CNAME。
+- 域名，还有各种能省事的小工具。能写成脚本的，我不太想每次都手工重来。
+- 电脑用 Windows，手机用 iPhone。听歌用波点音乐，所以网页里没再挂播放器。
+- 也爱逛 [B 站](https://space.bilibili.com/3691003565312954) 看番。追番页会把这个号的番剧记录同步过来，省得我再单独记一份。
 
-### 关于这个博客
+项目上的进度、踩过的坑，后面会直接写在博客里。仓库的提交说明太短，有些取舍写不清楚。写的时候我就按平时说话来，不端着，看完能照着做就行。
 
-[风岚の博客](https://blog.fengl.xyz/) 在 2026 年 12 月 17 日上线。
+### 这个博客
 
-主题原本是一套偏粉的颜色。头像换上之后，整站改成了更接近那件蓝外套的蓝：亮色大约 `#4A89F3`，暗色大约 `#6CA6FF`。首页背景里的视频、用不上的外链，还有音乐播放器，都关掉了。想先把阅读留干净。
+站点是 2026 年 12 月 17 日上线的，地址就是 [blog.fengl.xyz](https://blog.fengl.xyz/)。
 
-评论接的是 ZeroCat 上的 Waline。追番页连的是我的 B 站账号。站点托管在 Cloudflare Pages，补了 HSTS、`X-Frame-Options`、`X-Content-Type-Options` 和 `Referrer-Policy`，也配了 Web Manifest 和图标。安全头和基础 SEO 补齐之后，宝塔 SEO 评分到了 100 分。国内访问则靠 Worker 路由和优选 CNAME，多地打开时延迟大体稳定在 100 毫秒上下。
+主题默认是粉色。我看了看，跟头像不太搭，干脆全站换成蓝色，亮色大概 `#4A89F3`，暗色大概 `#6CA6FF`。首页原来还有视频背景，音乐播放器也开着。我平时听歌都用波点音乐，网页里再挂一个反而乱，干脆关了。看着清爽不少。
 
-以后会写三类东西：折腾和踩坑、开源项目的进展、偶尔的追番和生活碎片。更新不会很密，但希望每篇都是我自己还想再看一遍的。写完如果连我都不想点开，那篇就不该发出去。
+评论用的是 ZeroCat 上的 Waline，文章和留言页都能回。追番接的是我自己的 B 站，UID 是 `3691003565312954`。
 
-### 找到我
+站点放在 Cloudflare Pages。安全头补了 HSTS、`X-Frame-Options`、`X-Content-Type-Options` 和 `Referrer-Policy`，图标和 Web Manifest 也配上了。宝塔 SEO 那份检查后来到了 100 分。国内直连有点慢，后面加了 Worker 路由和优选 CNAME，多地打开基本一百毫秒上下，感觉就这样非常不错了。
+
+后面发文章没啥固定节奏，想到啥写啥。折腾记录、踩坑、项目更新、追番日常，都会往这儿丢。
+
+### 怎么找到我
 
 - GitHub：[RYAN-1201](https://github.com/RYAN-1201)
 - 项目：[Mi Health Pro](https://github.com/RYAN-1201/mi-health-pro)
 - Bilibili：[风岚](https://space.bilibili.com/3691003565312954)
 - 博客：[blog.fengl.xyz](https://blog.fengl.xyz/)
 
-路过的话，欢迎到[留言页](/comment/)打个招呼。不用写很长，说一声你从哪来的就好。
+路过的话，到[留言页](/comment/)说一声就行。不用写很长。你从哪看到这个站的，也可以顺口提一下，我好知道链接是从哪传出去的。
