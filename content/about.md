@@ -10,7 +10,7 @@ tocEndLevel: 3
 
 ### 你好
 
-这里是风岚的小站，地址是 [blog.fengl.xyz](https://blog.fengl.xyz/)。
+这里是风岚の博客，地址是 [blog.fengl.xyz](https://blog.fengl.xyz/)。
 
 站点在 2026 年 12 月 17 日上线，用 Hugo 写成，部署在 Cloudflare Pages。我想在这里记下日常的想法、折腾时的笔记，以及那些值得留下来的小事。
 

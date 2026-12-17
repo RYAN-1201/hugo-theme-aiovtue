@@ -32,7 +32,7 @@
 baseURL = 'https://blog.fengl.xyz/'
 locale = 'zh-cn'
 defaultContentLanguage = 'zh'
-title = '风岚'                # 站点名称（浏览器标题、页脚版权等）
+title = '风岚の博客'          # 站点名称（浏览器标题、页脚版权等）
 theme = 'aiovtue'           # 主题目录：themes/aiovtue/
 hasCJKLanguage = true      # 启用中文分词（搜索、摘要等）
 enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layouts/robots.txt）
@@ -90,7 +90,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 [params]
   subtitle = '风岚'                            # 副标题（侧栏站点名下方、顶栏标题提示）
   description = '风起微岚，记录日常与折腾笔记'  # 站点默认描述（SEO、分享卡片）
-  keywords = '风岚,个人博客,日常记录,折腾笔记'
+  keywords = '风岚の博客,风岚,个人博客,日常记录,折腾笔记'
   primaryColor = '#4A89F3'                     # 主题主色（头像帽衫蓝）
   favicon = '/hero/avatar.jpg'
   defaultCover = '/hero/tt3.png'               # 文章默认头图（无 cover 时使用）
@@ -147,7 +147,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
     lineOpacityDark = 0.1
 
   [params.hero]
-    title = '风岚'
+    title = '风岚の博客'
     # motto：关闭一言时显示的格言；字符串=固定一句，数组=每次随机一条（打字机效果同一言）
     motto = [
       '雨是神的烟花',
@@ -162,17 +162,13 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
     typewriterSpeed = 80
     style = 'dot'          # 背景样式：dot / grid 等
     fixedImg = true
-    playerUrl = '/hero/player.mp4'
+    playerUrl = ''        # 留空则不渲染首页视频播放按钮
     urls = [
       '/hero/tt3.png',
       '/hero/tt1.png',
       '/hero/tt2.png',
-      '/hero/sp1.mp4',
-      '/hero/hero-1.jpg', 
-      '/hero/hero-2.png', 
-      '/hero/hero-1.mp4',
-      '/hero/hero-2.mp4',
-      
+      '/hero/hero-1.jpg',
+      '/hero/hero-2.png',
     ]
 
   # --- 页脚 ---
@@ -228,7 +224,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
       lines = ['blog.fengl.xyz']
     [[params.notice.sections]]
       label = '--- 站点公告 ---'
-      lines = ['欢迎来到风岚的小站，记录日常与折腾笔记。']
+      lines = ['欢迎来到风岚の博客，记录日常与折腾笔记。']
 
   # --- 侧栏 / Hero 社交图标（icon 为 Iconify 图标名）---
   [[params.social]]
@@ -304,7 +300,7 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
 
   # --- 顶栏标题 ---
   [params.navbar]
-    titleParts = ['风岚']            # 顶栏主标题分段（可产生动画效果）
+    titleParts = ['风岚の博客']      # 顶栏主标题分段（可产生动画效果）
     subTitle = '风起微岚，记录日常与折腾笔记'
     offset = 0
 

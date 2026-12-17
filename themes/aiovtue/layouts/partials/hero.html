@@ -1,7 +1,14 @@
 <section class="sakura-hero" id="hero">
   <div class="sakura-hero__media hero-style {{ .Site.Params.hero.style | default `dot` }}">
     <div class="sakura-hero-background" id="hero-media" data-fixed-img="{{ default true .Site.Params.hero.fixedImg }}">
-      <script type="application/json" id="hero-urls-data">{{ .Site.Params.hero.urls | jsonify }}</script>
+      {{- $heroUrls := slice -}}
+      {{- range .Site.Params.hero.urls -}}
+        {{- $url := . | string -}}
+        {{- if and $url (not (findRE `(?i)\.(mp4|webm|ogg)(\?.*)?$` $url)) -}}
+          {{- $heroUrls = $heroUrls | append $url -}}
+        {{- end -}}
+      {{- end -}}
+      <script type="application/json" id="hero-urls-data">{{ $heroUrls | jsonify }}</script>
       <div class="sakura-hero-background-stage" id="hero-media-stage"></div>
       <div class="sakura-hero__overlay"></div>
     </div>
