@@ -15,8 +15,8 @@
 #   params.sponsor     赞助
 #   params.license     版权声明
 #   params.comment     评论 provider
-#   params.waline      Waline（备用）
-#   params.twikoo      Twikoo（当前）
+#   params.waline      Waline（当前）
+#   params.twikoo      Twikoo（备用）
 #   params.envelope    留言页信封
 #   params.navbar      顶栏
 #   params.search      全文搜索
@@ -274,12 +274,12 @@ enableRobotsTXT = true     # 生成 robots.txt（模板在 themes/aiovtue/layout
   # provider 可选：waline | twikoo
   # 单篇文章可在 front matter 写 comment: false 关闭评论区
   [params.comment]
-    provider = 'twikoo'
+    provider = 'waline'
 
   # --- Waline 评论（https://waline.js.org/）---
-  # 仅当 params.comment.provider = waline 时生效；当前使用 twikoo，此处留作切换备用
+  # 仅当 params.comment.provider = waline 时生效
   [params.waline]
-    serverURL = 'https://your-waline-url'                                # 切换到 waline 时填写服务端地址（末尾不要加 /）
+    serverURL = 'https://api.zerocat.dev/comment/d39069696068780831452de231e9e1a1'  # 末尾不要加 /
     placeholder = '分享你的想法...'
 
   # --- Twikoo 评论（仅当 params.comment.provider = twikoo 时生效）---
