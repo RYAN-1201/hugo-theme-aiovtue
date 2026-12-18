@@ -2,6 +2,7 @@
 title: "新博客上线，顺便记一下折腾过程"
 description: "风岚の博客上线了。这篇随便记一下：为啥要搭、主题怎么改成蓝色、评论和追番怎么接上，还有 Cloudflare 上那点加速。"
 date: 2026-12-17T20:00:00+08:00
+cover: "/images/covers/hello-world.png"
 lastmod: 2026-12-17T20:00:00+08:00
 categories:
   - 随笔

@@ -3,7 +3,7 @@ title: "阿里云海外抢占式梯子避坑记录"
 description: "今天把新加坡和香港两台抢占式 ECS 跑通了。Alpine 3.25 加 sing-box VLESS Reality，中间踩了三个坑，顺便把价格和测速记下来。"
 date: 2026-12-18T09:00:00+08:00
 lastmod: 2026-12-18T11:18:33+08:00
-cover: "/hero/hero-1.jpg"
+cover: "/images/covers/aliyun-preemptible-ecs-alpine-singbox-reality.png"
 categories:
   - 随笔
 tags:

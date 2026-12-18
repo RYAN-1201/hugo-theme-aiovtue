@@ -3,7 +3,7 @@ title: "博客 CF 优选避坑记录"
 description: "博客放在 Cloudflare Pages 上，国内打开有点慢。12 月 17 日晚上折腾了一轮 CF 优选，中间踩了几个坑，最后留在 cf.vvhan.com。这篇把过程和测速记下来。"
 date: 2026-12-18T12:54:00+08:00
 lastmod: 2026-12-18T12:54:00+08:00
-cover: "/hero/hero-1.jpg"
+cover: "/images/covers/cloudflare-preferred-ip-blog.png"
 categories:
   - 随笔
 tags:
