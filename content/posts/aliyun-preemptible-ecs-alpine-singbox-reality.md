@@ -1,0 +1,205 @@
+---
+title: "阿里云新加坡+香港抢占式 ECS 实操：从 Alpine 3.25 到 sing-box Reality 避坑记录"
+description: "今天把新加坡和香港两台抢占式 ECS 跑通了。Alpine 3.25 加 sing-box VLESS Reality，中间踩了三个坑，顺便把价格和测速记下来。"
+date: 2026-12-18T09:00:00+08:00
+lastmod: 2026-12-18T09:00:00+08:00
+cover: "/hero/hero-1.jpg"
+categories:
+  - 随笔
+tags:
+  - 建站
+  - 日常
+draft: false
+---
+
+今天把阿里云新加坡和香港各一台抢占式机器跑通了。系统是自己做的 Alpine 3.25，上面跑 sing-box，协议用 VLESS Reality Vision。过程不算长，但有三个坑是实打实踩到的，不记下来下次还得再踩一遍。
+
+下面的 IP、实例号、密钥、桶名全是占位符。真要照着做，换成你自己的，别把我这页里的尖括号原样贴上去。
+
+### 规格和钱
+
+两台都是阿里云中国站的抢占式 `ecs.e-c4m1.large`：2 核，512 MiB 内存，1 GiB ESSD 系统盘，BGP 多线，CDT 按流量计费，带宽峰值 100 Mbps。
+
+我这边看到的时价，新加坡大约 ¥0.0039，香港大约 ¥0.0055。两台加起来，一个月也就 ¥7 上下。便宜是真便宜，但抢占式不是白嫖，账户可用余额得先有 ¥100。这不是套餐费，是按量扣的门槛。不用了把机器放掉，剩下的余额可以退。
+
+CDT 在非大陆地域是共用的，每月有 200 GB 免费出站流量。超了就按量走，建议自己设个流量告警，别月底才发现。
+
+### 整体怎么走
+
+图先放这，后面按这个顺序说。
+
+![从镜像到客户端的整体流程](/images/aliyun-ecs-reality/architecture-flow.svg)
+
+镜像我用的是自定义 Alpine 3.25，格式 QCOW2，启动方式 BIOS。先丢到同地域的私有 OSS，再导入成自定义镜像。桶名别写进文章，这里就叫 `<OSS_BUCKET>`，地域用 `<REGION_ID>`。
+
+安全组只放行 TCP 22、TCP 443 和 ICMP。3389 别开，这台机器也没有远程桌面这回事。
+
+机器买下来之后，我是在阿里云 Cloud Shell（`shell.aliyun.com`）里写的 cloud-init `user-data`，把 SSH 公钥塞进去。写完记得**普通停机**。节省停机会把公网 IP 收走，后面全乱。停好了再换系统盘，换成 1 GiB 的这块 Alpine 3.25 自定义镜像。
+
+这里有个界面坑：换盘时容量默认会跳回 20 GiB，得手动改回 1 GiB。换完之后根分区能用的空间大概 836 MiB，小是小，跑 sing-box 够了。
+
+协议我选的是 `sing-box`，`VLESS + Reality + Vision`，走 TCP 443。SNI 用 `www.microsoft.com`，fingerprint 用 `chrome`。不用自己的域名，也不用申请证书。Clash Verge（Mihomo）和小火箭都能直接吃。
+
+Hysteria2 我特意没装。那个是 UDP，长期自己用，特征太明显，容易被封或者被限速。443 上装成正常网页的样子，省心一点。
+
+公钥注入大概长这样，别填真钥匙：
+
+```yaml
+#cloud-config
+users:
+  - name: alpine
+    ssh_authorized_keys:
+      - <YOUR_SSH_PUBLIC_KEY>
+```
+
+服务端 `config.json` 我留个骨架。UUID、私钥、short id 都换成你自己生成的：
+
+```json
+{
+  "log": { "level": "info" },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "vless-in",
+      "listen": "::",
+      "listen_port": 443,
+      "users": [
+        { "uuid": "<UUID>", "flow": "xtls-rprx-vision" }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "reality": {
+          "enabled": true,
+          "handshake": {
+            "server": "www.microsoft.com",
+            "server_port": 443
+          },
+          "private_key": "<PRIVATE_KEY>",
+          "short_id": ["<SHORT_ID>"]
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    { "type": "direct", "tag": "direct" }
+  ]
+}
+```
+
+Alpine 没有 systemd，服务用 OpenRC。我放在 `/etc/init.d/daodao-node`：
+
+```sh
+#!/sbin/openrc-run
+
+name="daodao-node"
+description="sing-box"
+command="/usr/bin/sing-box"
+command_args="run -c /etc/sing-box/config.json"
+command_user="nobody"
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"
+
+depend() {
+    need net
+    after firewall
+}
+```
+
+加执行权限，丢进开机：
+
+```sh
+doas chmod +x /etc/init.d/daodao-node
+doas rc-update add daodao-node
+doas rc-service daodao-node start
+```
+
+客户端链接按这个模板拼，尖括号都要换掉：
+
+```text
+vless://<UUID>@<PUBLIC_IP>:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=<PUBLIC_KEY>&sid=<SHORT_ID>&type=tcp#ecs
+```
+
+自测别一上来就从家里连。先在机器上用一份客户端配置打 `127.0.0.1:443`。本机都不通，就不是安全组的事。本机通了、外面不通，再去看 443 放没放行。
+
+### 今天踩的三个坑
+
+三个都是换完盘之后当场碰到的。对照放在这张图里。
+
+![三个坑：现象、原因和解法](/images/aliyun-ecs-reality/three-pitfalls.svg)
+
+**坑 1：root 被锁死了。**
+
+换完系统盘我习惯性 `ssh root@<PUBLIC_IP>`，直接报：
+
+```text
+User root not allowed because account is locked
+```
+
+去看 `/etc/shadow`，root 那行是 `root:!*`。Alpine 3.25 默认就把 root 锁上了。
+
+公钥其实已经写进 `alpine` 这个用户了，`/etc/doas.conf` 里也有 `permit nopass alpine`。所以别去解锁 root，直接：
+
+```sh
+ssh -i <私钥路径> alpine@<PUBLIC_IP>
+```
+
+要装包、改配置，前面加 `doas`。这样更干净，也没必要专门给 root 开门。
+
+**坑 2：`qrencode` 这个包名没了。**
+
+我想给小火箭出个二维码，按老教程 `apk add qrencode`，仓库里找不到。Alpine 3.25 包名换了，装这个：
+
+```sh
+doas apk add libqrencode-tools
+```
+
+装完就有 `/usr/bin/qrencode`。二维码和节点链接一样，等于密码，别截图发到群里。
+
+**坑 3：仓库里的 sing-box 1.13.21 做 Reality 服务端握手是坏的。**
+
+这个坑最烦。`sing-box check` 全过，443 也在听。UUID、密钥、short id、SNI、系统时间我对了好几遍，没发现填错。本机回环、外面的 sing-box、Xray、Mihomo，握手全失败。
+
+服务端日志是：
+
+```text
+TLS handshake: REALITY: processed invalid connection
+```
+
+客户端要么 `reality verification failed`，要么直接拿到微软自己的真证书。看起来像是 Reality 没接住，流量掉到了真实的 `www.microsoft.com`。
+
+我把同一份配置换到官方 `sing-box 1.14.x`，马上就通。所以不是密钥问题，是 Alpine 3.25 源里的 `1.13.21` 有 bug。
+
+最后用的是 GitHub Releases 上的静态包：`sing-box 1.14.9`，`linux-amd64-musl`。先把旧的备份掉，再换掉 `/usr/bin/sing-box`：
+
+```sh
+cd /tmp
+# 解压 sing-box-1.14.9-linux-amd64-musl.tar.gz 之后
+doas cp /usr/bin/sing-box /usr/bin/sing-box.1.13.21.bak
+doas cp sing-box-1.14.9-linux-amd64-musl/sing-box /usr/bin/sing-box
+doas chmod +x /usr/bin/sing-box
+sing-box version
+doas rc-service daodao-node restart
+```
+
+重启完就通了，没有再改配置。
+
+### 新加坡和香港比了一下
+
+两台规格一样，测的也是同一套东西。图上是今天的数。
+
+![新加坡和香港的价格、IP 质量和速度](/images/aliyun-ecs-reality/sg-vs-hk-benchmark.svg)
+
+IP 质量用的 `ip.net.coffee`。新加坡 78 分，算良好。香港 90 分，更干净一点。两台都是阿里云 AS45102 的广播机房 IP，不是原生 IP。滥用评分都不高，拿了 12 家 DNSBL 去对，0 收录。
+
+服务可用性不一样。香港这边受地区政策影响，ChatGPT、Claude、TikTok 用不了，Gemini 可以。新加坡能用的面更广。你要是主要拿来开这些，别买香港。
+
+速度是在机器上用 `fast.com` 直测的，不是从家里拉。新加坡下载大约 123.8 Mbps，上传大约 96.3 Mbps，本地延迟 2 毫秒左右。香港下载大约 112.2 Mbps，换本地节点能到 126.9 Mbps，上传大约 103.1 Mbps，本地延迟也是 2 毫秒左右。两台都能贴近 100 Mbps 的峰值，这个我挺满意。
+
+### 最后说几句
+
+阿里云中国站是我自己实名的。拿它做转发，算敏感用途，有风控、限速、封实例，甚至牵连实名账号的可能。我这是轻量自用，拿来学习试一下。别共享，别转卖，余额也别往里多充。
+
+抢占式随时可能被收走。一进节省停机，公网 IP 就变了，客户端链接得改。要稳定、要长期在线，别选这个。
+
+SSH 私钥、`vless://` 链接、二维码，都跟密码一样。这篇里我全部换成了占位符，你自己生成的那份别贴出来。

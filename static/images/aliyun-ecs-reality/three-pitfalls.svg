@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="980" viewBox="0 0 920 980" role="img" aria-labelledby="title desc">
+  <title id="title">Alpine 3.25 上踩到的三个坑</title>
+  <desc id="desc">root 被锁、qrencode 改名、sing-box 1.13.21 的 Reality 握手问题。</desc>
+  <rect width="920" height="980" rx="24" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="918" height="978" rx="24" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="40" y="52" fill="#0F172A" font-size="26" font-weight="700" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">三个坑，当场对上的解法</text>
+  <text x="40" y="84" fill="#475569" font-size="15" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">现象、原因、怎么处理。都是今天换完盘之后碰到的。</text>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="40" y="112" width="840" height="250" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="40" y="112" width="8" height="250" rx="4" fill="#2563EB"/>
+    <text x="68" y="150" fill="#2563EB" font-size="14" font-weight="700">坑 1</text>
+    <text x="120" y="150" fill="#0F172A" font-size="20" font-weight="700">root 被锁死</text>
+    <text x="68" y="188" fill="#64748B" font-size="14" font-weight="700">现象</text>
+    <text x="124" y="188" fill="#334155" font-size="15">ssh root 报 User root not allowed because account is locked</text>
+    <text x="68" y="224" fill="#64748B" font-size="14" font-weight="700">原因</text>
+    <text x="124" y="224" fill="#334155" font-size="15">Alpine 3.25 默认锁 root，shadow 里是 root:!*</text>
+    <text x="68" y="260" fill="#64748B" font-size="14" font-weight="700">解法</text>
+    <text x="124" y="260" fill="#0F172A" font-size="15" font-weight="700">改登 alpine，提权用 doas</text>
+    <text x="124" y="288" fill="#334155" font-size="15">公钥在 alpine 上，doas.conf 已有 permit nopass alpine</text>
+    <text x="124" y="322" fill="#1D4ED8" font-size="15">ssh -i &lt;私钥路径&gt; alpine@&lt;PUBLIC_IP&gt;</text>
+
+    <rect x="40" y="382" width="840" height="230" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="40" y="382" width="8" height="230" rx="4" fill="#4A89F3"/>
+    <text x="68" y="420" fill="#2563EB" font-size="14" font-weight="700">坑 2</text>
+    <text x="120" y="420" fill="#0F172A" font-size="20" font-weight="700">qrencode 找不到包</text>
+    <text x="68" y="458" fill="#64748B" font-size="14" font-weight="700">现象</text>
+    <text x="124" y="458" fill="#334155" font-size="15">apk add qrencode，仓库里没有这个包</text>
+    <text x="68" y="494" fill="#64748B" font-size="14" font-weight="700">原因</text>
+    <text x="124" y="494" fill="#334155" font-size="15">Alpine 3.25 把包名换了</text>
+    <text x="68" y="530" fill="#64748B" font-size="14" font-weight="700">解法</text>
+    <text x="124" y="530" fill="#0F172A" font-size="15" font-weight="700">apk add libqrencode-tools</text>
+    <text x="124" y="564" fill="#334155" font-size="15">装完就有 /usr/bin/qrencode</text>
+
+    <rect x="40" y="632" width="840" height="300" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="40" y="632" width="8" height="300" rx="4" fill="#1D4ED8"/>
+    <text x="68" y="670" fill="#2563EB" font-size="14" font-weight="700">坑 3</text>
+    <text x="120" y="670" fill="#0F172A" font-size="20" font-weight="700">1.13.21 的 Reality 握手是坏的</text>
+    <text x="68" y="708" fill="#64748B" font-size="14" font-weight="700">现象</text>
+    <text x="124" y="708" fill="#334155" font-size="15">check 通过，443 在听，密钥也对，握手全失败</text>
+    <text x="124" y="734" fill="#334155" font-size="15">日志 REALITY: processed invalid connection</text>
+    <text x="68" y="776" fill="#64748B" font-size="14" font-weight="700">原因</text>
+    <text x="124" y="776" fill="#334155" font-size="15">源里的 sing-box 1.13.21 做服务端有 bug</text>
+    <text x="68" y="818" fill="#64748B" font-size="14" font-weight="700">解法</text>
+    <text x="124" y="818" fill="#0F172A" font-size="15" font-weight="700">换成官方 1.14.9 linux-amd64-musl</text>
+    <text x="124" y="852" fill="#334155" font-size="15">覆盖 /usr/bin/sing-box 后 chmod +x</text>
+    <text x="124" y="886" fill="#1D4ED8" font-size="15">doas rc-service daodao-node restart</text>
+  </g>
+</svg>
