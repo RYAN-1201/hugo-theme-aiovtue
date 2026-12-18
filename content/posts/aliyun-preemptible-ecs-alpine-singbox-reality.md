@@ -2,7 +2,7 @@
 title: "阿里云海外抢占式梯子避坑记录"
 description: "今天把新加坡和香港两台抢占式 ECS 跑通了。Alpine 3.25 加 sing-box VLESS Reality，中间踩了三个坑，顺便把价格和测速记下来。"
 date: 2026-12-18T09:00:00+08:00
-lastmod: 2026-12-18T10:49:18+08:00
+lastmod: 2026-12-18T11:18:33+08:00
 cover: "/hero/hero-1.jpg"
 categories:
   - 随笔
@@ -24,7 +24,7 @@ draft: false
 你是执行助手。请阅读这篇文章《阿里云海外抢占式梯子避坑记录》，并按文章步骤，在用户自己的阿里云中国站账号上完成配置。文章链接：https://blog.fengl.xyz/posts/aliyun-preemptible-ecs-alpine-singbox-reality/
 
 目标
-- 按用户指定的地域准备机器。用户没说地域时先问：新加坡 ap-southeast-1、中国香港 cn-hongkong，或两台都开。
+- 先问用户要开哪个地区，选项有六个：中国香港 cn-hongkong、新加坡 ap-southeast-1、日本东京 ap-northeast-1、韩国首尔 ap-northeast-2、德国法兰克福 eu-central-1、美国硅谷 us-west-1，也可以开其中多个。用户已经说了要开哪个地区，就按用户说的来。
 - 系统使用自定义 Alpine 3.25。
 - 节点使用 sing-box 的 VLESS + Reality + Vision，监听 TCP 443。不要安装 Hysteria2。
 - 交付每台机器一条 vless:// 链接。用户要二维码时再生成。不要擅自把节点加入已有订阅。
@@ -70,6 +70,19 @@ CDT 在非大陆地域是共用的，每月有 200 GB 免费出站流量。超�
 这是 CDT 云数据传输的控制台截图。账号名已经遮掉了。
 
 ![CDT 云数据传输概览](/images/aliyun-ecs-reality/shots/01-cdt-overview.png)
+
+这套能开哪些地区？叨叨教程里列了六个可选的：
+
+- 中国香港（cn-hongkong）：大约 ¥4/月，延迟最低
+- 新加坡（ap-southeast-1）：大约 ¥3.2–3.8/月
+- 日本东京（ap-northeast-1）：大约 ¥3.2–3.8/月
+- 韩国首尔（ap-northeast-2）：大约 ¥3.2–3.8/月
+- 德国法兰克福（eu-central-1）：大约 ¥2.6–3.2/月，六个里最便宜，延迟大约 150–220ms
+- 美国硅谷（us-west-1）：大约 ¥3.2–3.8/月，延迟大约 150–220ms
+
+这些价格是叨叨教程里按整月估的，实际多少钱，以下单页当时显示的为准。新加坡和香港这次已经开过了。六个地区都是机房 IP，不是家宽。
+
+还有两点容易搞错：非大陆地区每月那 200 GB 免费出站流量是共用的，不是每个地区各送 200 GB。镜像、存储桶、密钥对、安全组和实例也必须在同一个地域，不能跨区混用。
 
 ### 整体怎么走
 
