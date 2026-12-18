@@ -46,11 +46,17 @@ Hysteria2 我特意没装。那个是 UDP，长期自己用，特征太明显，
 
 ```yaml
 #cloud-config
-users:
-  - name: alpine
-    ssh_authorized_keys:
-      - <YOUR_SSH_PUBLIC_KEY>
+runcmd:
+- mkdir -p /root/.ssh /home/alpine/.ssh
+- printf '%s\n' '<YOUR_SSH_PUBLIC_KEY>' > /root/.ssh/authorized_keys
+- printf '%s\n' '<YOUR_SSH_PUBLIC_KEY>' > /home/alpine/.ssh/authorized_keys
+- chmod 700 /root/.ssh /home/alpine/.ssh
+- chmod 600 /root/.ssh/authorized_keys /home/alpine/.ssh/authorized_keys
+- chown -R alpine:alpine /home/alpine/.ssh 2>/dev/null || true
+- rc-service sshd restart || true
 ```
+
+公钥两处都写了，但 root 被锁着，所以后面还是用 alpine 登录。
 
 服务端 `config.json` 我留个骨架。UUID、私钥、short id 都换成你自己生成的：
 
@@ -91,19 +97,14 @@ Alpine 没有 systemd，服务用 OpenRC。我放在 `/etc/init.d/daodao-node`�
 
 ```sh
 #!/sbin/openrc-run
-
 name="daodao-node"
-description="sing-box"
 command="/usr/bin/sing-box"
-command_args="run -c /etc/sing-box/config.json"
-command_user="nobody"
-command_background="yes"
-pidfile="/run/${RC_SVCNAME}.pid"
-
-depend() {
-    need net
-    after firewall
-}
+command_args="run -c /etc/daodao-node/config.json"
+command_background=true
+pidfile="/run/daodao-node.pid"
+output_log="/var/log/daodao-node.log"
+error_log="/var/log/daodao-node.log"
+depend() { need net; after chronyd; }
 ```
 
 加执行权限，丢进开机：
