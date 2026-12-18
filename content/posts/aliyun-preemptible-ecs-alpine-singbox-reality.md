@@ -1,8 +1,8 @@
 ---
-title: "阿里云新加坡+香港抢占式 ECS 实操：从 Alpine 3.25 到 sing-box Reality 避坑记录"
+title: "阿里云海外抢占式梯子避坑记录"
 description: "今天把新加坡和香港两台抢占式 ECS 跑通了。Alpine 3.25 加 sing-box VLESS Reality，中间踩了三个坑，顺便把价格和测速记下来。"
 date: 2026-12-18T09:00:00+08:00
-lastmod: 2026-12-18T09:22:00+08:00
+lastmod: 2026-12-18T10:49:18+08:00
 cover: "/hero/hero-1.jpg"
 categories:
   - 随笔
@@ -21,7 +21,7 @@ draft: false
 把这段提示词交给 agent，它就能按本文步骤配置。
 
 ```text
-你是执行助手。请阅读这篇文章《阿里云新加坡+香港抢占式 ECS 实操：从 Alpine 3.25 到 sing-box Reality 避坑记录》，并按文章步骤，在用户自己的阿里云中国站账号上完成配置。文章链接：https://blog.fengl.xyz/posts/aliyun-preemptible-ecs-alpine-singbox-reality/
+你是执行助手。请阅读这篇文章《阿里云海外抢占式梯子避坑记录》，并按文章步骤，在用户自己的阿里云中国站账号上完成配置。文章链接：https://blog.fengl.xyz/posts/aliyun-preemptible-ecs-alpine-singbox-reality/
 
 目标
 - 按用户指定的地域准备机器。用户没说地域时先问：新加坡 ap-southeast-1、中国香港 cn-hongkong，或两台都开。
