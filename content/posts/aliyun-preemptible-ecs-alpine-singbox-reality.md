@@ -2,7 +2,7 @@
 title: "阿里云新加坡+香港抢占式 ECS 实操：从 Alpine 3.25 到 sing-box Reality 避坑记录"
 description: "今天把新加坡和香港两台抢占式 ECS 跑通了。Alpine 3.25 加 sing-box VLESS Reality，中间踩了三个坑，顺便把价格和测速记下来。"
 date: 2026-12-18T09:00:00+08:00
-lastmod: 2026-12-18T09:20:00+08:00
+lastmod: 2026-12-18T09:22:00+08:00
 cover: "/hero/hero-1.jpg"
 categories:
   - 随笔
@@ -15,6 +15,49 @@ draft: false
 今天把阿里云新加坡和香港各一台抢占式机器跑通了。系统是自己做的 Alpine 3.25，上面跑 sing-box，协议用 VLESS Reality Vision。过程不算长，但有三个坑是实打实踩到的，不记下来下次还得再踩一遍。
 
 下面的 IP、实例号、密钥、桶名全是占位符。真要照着做，换成你自己的，别把我这页里的尖括号原样贴上去。
+
+### 给 Agent 的操作提示词
+
+把这段提示词交给 agent，它就能按本文步骤配置。
+
+```text
+你是执行助手。请阅读这篇文章《阿里云新加坡+香港抢占式 ECS 实操：从 Alpine 3.25 到 sing-box Reality 避坑记录》，并按文章步骤，在用户自己的阿里云中国站账号上完成配置。文章链接：https://blog.fengl.xyz/posts/aliyun-preemptible-ecs-alpine-singbox-reality/
+
+目标
+- 按用户指定的地域准备机器。用户没说地域时先问：新加坡 ap-southeast-1、中国香港 cn-hongkong，或两台都开。
+- 系统使用自定义 Alpine 3.25。
+- 节点使用 sing-box 的 VLESS + Reality + Vision，监听 TCP 443。不要安装 Hysteria2。
+- 交付每台机器一条 vless:// 链接。用户要二维码时再生成。不要擅自把节点加入已有订阅。
+
+开始前先确认
+- 这是用户自己的阿里云实名账号。在机器上部署代理有风控、限速、封实例，甚至影响实名账号的风险。先说明这个风险，得到用户明确同意后再安装节点。
+- 抢占式 ecs.e-c4m1.large 要求账户可用余额至少 ¥100。这是门槛，不是套餐费。
+- 任何下单、付款、更换系统盘、释放实例，都先把地域、规格、实时价格和影响说清楚，等用户明确同意后再点。不要开通付费附加项，不要打开自动续费。
+- 不要把 SSH 私钥、UUID、Reality 私钥、vless:// 链接、节点二维码、手机号或账号信息写进公开文章、群聊或日志摘要。文章里的尖括号都是占位符，必须换成现场生成或用户提供的值。
+
+按这个顺序做
+1. 开通 CDT 按流量计费。非大陆地域每月有免费出站流量，提醒用户可以自设流量告警。
+2. 准备 Alpine 3.25 自定义镜像：QCOW2，BIOS。上传到同地域私有 OSS，再导入为自定义镜像。不要把桶名写进公开内容。
+3. 购买抢占式 ecs.e-c4m1.large：2 核、512 MiB、系统盘按教程控制在 1 GiB ESSD、分配公网 IPv4、BGP、CDT 流量计费、峰值 100 Mbps。安全组只放行 TCP 22、TCP 443 和 ICMP，不要开放 3389。下单前核对实时价格并等待用户确认。
+4. 这套 Alpine 镜像不会把密钥注入 root。用 cloud-init user-data 把用户的 SSH 公钥同时写入 /root/.ssh/authorized_keys 和 /home/alpine/.ssh/authorized_keys。
+5. 更换系统盘前使用普通停机，不要用节省停机，否则公网 IP 会被收回。换成 alpine-3.25 自定义镜像。更换操作系统界面里系统盘容量默认可能显示 20 GiB，必须改回 1 GiB 再确认。
+6. SSH 不要用 root。Alpine 3.25 的 root 默认锁定，root 登录会失败。使用：ssh -i <私钥路径> alpine@<PUBLIC_IP>。需要 root 权限时用 doas。不要为了省事解锁 root，除非用户明确同意。
+7. 安装依赖时，二维码工具不要装名为 qrencode 的包。Alpine 3.25 应安装 libqrencode-tools，装好后才有 /usr/bin/qrencode。
+8. 不要直接用 Alpine 仓库里的 sing-box 1.13.21 做 Reality 服务端。它可能出现配置检查通过、443 在监听，但握手失败，日志为 REALITY: processed invalid connection。改用官方 sing-box 1.14.9 linux-amd64-musl 静态包替换 /usr/bin/sing-box，替换前备份旧文件，然后重启服务。配置不用因此改掉。
+9. 服务端配置放在 /etc/daodao-node/config.json。协议为 VLESS，flow 为 xtls-rprx-vision，SNI 和 Reality 握手目标为 www.microsoft.com，客户端 fingerprint 为 chrome。UUID、Reality 密钥对和 short id 在服务器上现场生成。
+10. Alpine 使用 OpenRC。服务脚本为 /etc/init.d/daodao-node，执行 sing-box run -c /etc/daodao-node/config.json。加入开机启动并启动。
+11. 客户端链接模板：
+    vless://<UUID>@<PUBLIC_IP>:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=<PUBLIC_KEY>&sid=<SHORT_ID>&type=tcp#<节点名>
+    pbk 填 Reality 公钥，不是私钥。
+12. 先在服务器本机用客户端配置连接 127.0.0.1:443，确认出口是这台机器自己的公网 IP。本机不通时先查 sing-box 版本、配置和服务日志，不要先怪安全组。本机通、外部不通时，再查 TCP 443 是否放行。
+13. 不要主动更换公网 IP。用户明确要求时再做，并提醒节省停机会改变公网 IP。
+
+完成后向用户报告
+- 地域、实例是否在运行、系统版本、正在运行的 sing-box 版本、443 是否监听。
+- 每台机器的 vless:// 链接。只发给用户本人。
+- 实际看到的价格，以及有没有额外扣费。
+- 遇到的失败和已经采取的处理。不要把未验证的步骤说成已经完成。
+```
 
 ### 规格和钱
 
