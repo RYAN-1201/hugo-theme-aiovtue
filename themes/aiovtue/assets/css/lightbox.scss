@@ -321,7 +321,7 @@ body.lightbox-open {
   border-radius: 8px;
   pointer-events: none;
   transform: translateX(-50%);
-  box-shadow: 0 0 0 1px rgba(223, 145, 147, 0.35);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sakura-color-primary) 35%, transparent);
 }
 
 .lightbox__thumbs-track {

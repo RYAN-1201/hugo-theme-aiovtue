@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="700" viewBox="0 0 920 700" role="img" aria-labelledby="title desc">
+  <title id="title">示意图：汇总域名和 Error 1000 两个坑</title>
+  <desc id="desc">直接指到汇总域名会解析出一堆普通 CF IP；同区域灰云 CNAME 指向 Cloudflare IP 又没有 Worker 路由，会报 Error 1000。</desc>
+  <rect width="920" height="700" rx="24" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="918" height="698" rx="24" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="40" y="52" fill="#0F172A" font-size="26" font-weight="700" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">示意图：两个容易踩的坑</text>
+  <text x="40" y="84" fill="#475569" font-size="15" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">左边是指错了域名，右边是把 Worker 路由拿掉之后的结果。</text>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="40" y="112" width="410" height="540" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="40" y="112" width="8" height="540" rx="4" fill="#DC2626"/>
+    <text x="68" y="152" fill="#DC2626" font-size="14" font-weight="700">坑 1</text>
+    <text x="116" y="152" fill="#0F172A" font-size="20" font-weight="700">指到了汇总域名</text>
+
+    <rect x="68" y="180" width="354" height="150" rx="12" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="88" y="214" fill="#991B1B" font-size="15" font-weight="700">blog.fengl.xyz</text>
+    <text x="88" y="242" fill="#7F1D1D" font-size="15">CNAME → cf.090227.xyz</text>
+    <text x="88" y="274" fill="#334155" font-size="14">这是优选域名的汇总页</text>
+    <text x="88" y="300" fill="#334155" font-size="14">解析出一堆普通 CF IP</text>
+
+    <text x="68" y="368" fill="#64748B" font-size="14" font-weight="700">当时测到</text>
+    <text x="68" y="398" fill="#334155" font-size="15">61 个混在一起的 IP</text>
+    <text x="68" y="426" fill="#334155" font-size="15">60 个超时节点</text>
+    <text x="68" y="454" fill="#334155" font-size="15">电信平均 223ms</text>
+
+    <rect x="68" y="482" width="354" height="140" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="88" y="516" fill="#1D4ED8" font-size="15" font-weight="700">该指的是通配</text>
+    <text x="88" y="546" fill="#0F172A" font-size="15">*.cf.090227.xyz</text>
+    <text x="88" y="576" fill="#334155" font-size="14">后来用的是</text>
+    <text x="88" y="602" fill="#334155" font-size="14">youxuan.cf.090227.xyz</text>
+
+    <rect x="470" y="112" width="410" height="540" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="470" y="112" width="8" height="540" rx="4" fill="#D97706"/>
+    <text x="498" y="152" fill="#D97706" font-size="14" font-weight="700">坑 2</text>
+    <text x="546" y="152" fill="#0F172A" font-size="20" font-weight="700">没有 Worker 路由</text>
+
+    <rect x="498" y="180" width="354" height="176" rx="12" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="518" y="214" fill="#92400E" font-size="15" font-weight="700">Cloudflare 自己的 DNS 里</text>
+    <text x="518" y="246" fill="#334155" font-size="14">同一区域的灰云 CNAME</text>
+    <text x="518" y="274" fill="#334155" font-size="14">指向 Cloudflare 的 IP</text>
+    <text x="518" y="302" fill="#334155" font-size="14">同时又没有 Worker 路由</text>
+    <text x="518" y="334" fill="#B45309" font-size="16" font-weight="700">结果：Error 1000</text>
+
+    <text x="498" y="400" fill="#64748B" font-size="14" font-weight="700">所以</text>
+    <text x="498" y="430" fill="#334155" font-size="15">Worker 路由得留着。</text>
+    <text x="498" y="458" fill="#334155" font-size="15">灰云 CNAME 和路由是一起用的。</text>
+
+    <rect x="498" y="490" width="354" height="132" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="518" y="524" fill="#1D4ED8" font-size="15" font-weight="700">最后留下的</text>
+    <text x="518" y="554" fill="#0F172A" font-size="15">Worker 路由 + 灰云 CNAME</text>
+    <text x="518" y="584" fill="#334155" font-size="14">不是纯 SaaS</text>
+  </g>
+</svg>

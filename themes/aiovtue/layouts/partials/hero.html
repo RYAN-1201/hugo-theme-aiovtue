@@ -1,7 +1,14 @@
 <section class="sakura-hero" id="hero">
   <div class="sakura-hero__media hero-style {{ .Site.Params.hero.style | default `dot` }}">
     <div class="sakura-hero-background" id="hero-media" data-fixed-img="{{ default true .Site.Params.hero.fixedImg }}">
-      <script type="application/json" id="hero-urls-data">{{ .Site.Params.hero.urls | jsonify }}</script>
+      {{- $heroUrls := slice -}}
+      {{- range .Site.Params.hero.urls -}}
+        {{- $url := . | string -}}
+        {{- if and $url (not (findRE `(?i)\.(mp4|webm|ogg)(\?.*)?$` $url)) -}}
+          {{- $heroUrls = $heroUrls | append $url -}}
+        {{- end -}}
+      {{- end -}}
+      <script type="application/json" id="hero-urls-data">{{ $heroUrls | jsonify }}</script>
       <div class="sakura-hero-background-stage" id="hero-media-stage"></div>
       <div class="sakura-hero__overlay"></div>
     </div>
@@ -54,7 +61,7 @@
   </div>
   {{- with .Site.Params.hero.playerUrl -}}
   <button type="button" class="sakura-hero__player" id="hero-player-btn" aria-label="播放视频" data-player-url="{{ . | relURL }}">
-    <img class="sakura-player sakura-loop-fly" id="hero-player-icon" src="{{ `img/hero-player-play.png` | relURL }}" data-play-src="{{ `img/hero-player-play.png` | relURL }}" data-pause-src="{{ `img/hero-player-pause.png` | relURL }}" alt="" width="32" height="32" decoding="async">
+    <img class="sakura-player sakura-loop-fly" id="hero-player-icon" src="{{ `img/hero-player-play.png` | relURL }}" data-play-src="{{ `img/hero-player-play.png` | relURL }}" data-pause-src="{{ `img/hero-player-pause.png` | relURL }}" alt="播放" width="32" height="32" decoding="async">
   </button>
   {{- end -}}
 </section>

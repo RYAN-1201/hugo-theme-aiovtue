@@ -3,10 +3,24 @@
 # 页面壳子在 content/links.md，卡片内容在此维护
 #
 # 原主题作者的友链已移除（daily.yybb.us、bk.yybb.us、20030327.xyz，
-# 以及示例占位「友链出租哦」）。暂无替换友链。
+# 以及示例占位「友链出租哦」）。
 # =============================================================================
 
 title: 来加入我们叭
-cover: "/hero/sp1.mp4"
+cover: "/hero/hero-1.jpg"
 
-linkGroups: []
+linkGroups:
+  - name: "朋友们"
+    type: "preview"
+    shuffle: false
+    links:
+      - name: "跑路的duck"
+        url: "https://www.pldduck.com"
+        avatar: "https://www.pldduck.com/logo.png"
+        desc: "跑路的duck的小站"
+        rss: "https://www.pldduck.com/feed.xml"
+      - name: "AcoFork"
+        url: "https://2x.nz/"
+        avatar: "https://2x.nz/original-icon-192.png"
+        desc: "AcoFork · AI 绘图、大模型 API、互动小说和实用工具。"
+        rss: "https://2x.nz/rss.xml"

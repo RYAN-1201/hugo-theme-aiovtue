@@ -164,7 +164,7 @@ function createMetingElement(root, apiTemplate) {
   metingEl.setAttribute('list-max-height', '220px')
   metingEl.setAttribute('preload', 'metadata')
   metingEl.setAttribute('mutex', 'true')
-  metingEl.setAttribute('theme', root.dataset.theme || '#DF9193')
+  metingEl.setAttribute('theme', root.dataset.theme || '#4A89F3')
   return metingEl
 }
 

@@ -1,6 +1,6 @@
 import { execSync, spawnSync } from "node:child_process";
 import { chmodSync, existsSync, unlinkSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
 const LOCK_FILE = join(ROOT, ".hugo_build.lock");
@@ -91,11 +91,14 @@ function runStep(label, command, args, options = {}) {
 
 ensureBuildReady();
 
+const hugoBin = resolveHugoBin();
+if (hugoBin !== "hugo") {
+  process.env.PATH = `${dirname(hugoBin)}:${process.env.PATH || ""}`;
+}
+
 runStep("fetch-static", process.execPath, ["scripts/fetch-missing-static.mjs"]);
 runStep("fetch-links-rss", process.execPath, ["scripts/fetch-links-rss.mjs"]);
 runStep("fetch-bangumi", process.execPath, ["scripts/fetch-bangumi.mjs"]);
-
-const hugoBin = resolveHugoBin();
 const hugoArgs = ["--cleanDestinationDir", "--minify"];
 
 const baseURL = process.env.CF_PAGES_URL

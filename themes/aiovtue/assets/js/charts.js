@@ -300,6 +300,16 @@ function initTagsPage(echartsLib, textColor, primary) {
   }
 }
 
+function primaryToRgba(color, alpha) {
+  const raw = String(color || '').trim().replace('#', '')
+  if (!/^[0-9a-fA-F]{6}$/.test(raw)) return `rgba(74, 137, 243, ${alpha})`
+  const value = Number.parseInt(raw, 16)
+  const red = (value >> 16) & 255
+  const green = (value >> 8) & 255
+  const blue = value & 255
+  return `rgba(${red}, ${green}, ${blue}, ${alpha})`
+}
+
 function bindChartResize(chart) {
   const onResize = () => chart.resize()
   window.addEventListener('resize', onResize)
@@ -322,7 +332,7 @@ export async function initCharts() {
   if (!echartsLib?.init) return
 
   const textColor = document.documentElement.classList.contains('dark') ? 'rgba(255,255,255,.7)' : '#4c4948'
-  const primary = getComputedStyle(document.documentElement).getPropertyValue('--sakura-color-primary').trim() || '#DF9193'
+  const primary = getComputedStyle(document.documentElement).getPropertyValue('--sakura-color-primary').trim() || '#4A89F3'
 
   initCategoriesPage(echartsLib, textColor, primary)
   initTagsPage(echartsLib, textColor, primary)
@@ -356,7 +366,7 @@ export async function initCharts() {
         yAxis: { type: 'value', axisLabel: { color: textColor } },
         series: [{
           type: 'line', smooth: true, data: months.map(k => counts[k]),
-          areaStyle: { color: 'rgba(223, 145, 147, 0.25)' },
+          areaStyle: { color: primaryToRgba(primary, 0.25) },
           itemStyle: { color: primary },
           lineStyle: { color: primary },
         }],

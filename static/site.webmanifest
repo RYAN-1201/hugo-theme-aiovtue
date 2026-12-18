@@ -1,0 +1,14 @@
+{
+  "name": "风岚の博客",
+  "short_name": "风岚の博客",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4A89F3",
+  "icons": [
+    {
+      "src": "/hero/avatar.jpg",
+      "type": "image/jpeg"
+    }
+  ]
+}

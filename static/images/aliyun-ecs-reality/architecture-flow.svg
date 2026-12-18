@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" viewBox="0 0 920 760" role="img" aria-labelledby="title desc">
+  <title id="title">Alpine 3.25 到 sing-box 的部署流程</title>
+  <desc id="desc">从自定义镜像导入，到安全组、换盘、登录，再到客户端。</desc>
+  <rect width="920" height="760" rx="24" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="918" height="758" rx="24" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="40" y="52" fill="#0F172A" font-size="26" font-weight="700" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">部署怎么走</text>
+  <text x="40" y="84" fill="#475569" font-size="15" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">新加坡 / 香港，同一套。敏感字段都不写具体值。</text>
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <rect x="40" y="112" width="840" height="86" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <circle cx="84" cy="155" r="20" fill="#4A89F3"/>
+    <text x="84" y="161" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">1</text>
+    <text x="120" y="148" fill="#0F172A" font-size="18" font-weight="700">自定义镜像</text>
+    <text x="120" y="176" fill="#334155" font-size="15">Alpine 3.25，QCOW2 / BIOS，经同地域私有 OSS 导入</text>
+    <rect x="40" y="214" width="840" height="86" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <circle cx="84" cy="257" r="20" fill="#4A89F3"/>
+    <text x="84" y="263" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">2</text>
+    <text x="120" y="250" fill="#0F172A" font-size="18" font-weight="700">抢占式 ECS + 安全组</text>
+    <text x="120" y="278" fill="#334155" font-size="15">ecs.e-c4m1.large。只放行 TCP 22、TCP 443、ICMP，不要开 3389</text>
+    <rect x="40" y="316" width="840" height="86" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <circle cx="84" cy="359" r="20" fill="#2563EB"/>
+    <text x="84" y="365" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">3</text>
+    <text x="120" y="352" fill="#0F172A" font-size="18" font-weight="700">Cloud Shell 写 user-data</text>
+    <text x="120" y="380" fill="#334155" font-size="15">普通停机，再把系统盘换成 1 GiB 的 Alpine 镜像。别选节省停机</text>
+    <rect x="40" y="418" width="840" height="86" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <circle cx="84" cy="461" r="20" fill="#2563EB"/>
+    <text x="84" y="467" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">4</text>
+    <text x="120" y="454" fill="#0F172A" font-size="18" font-weight="700">alpine + doas 登录</text>
+    <text x="120" y="482" fill="#334155" font-size="15">root 默认锁着。用 alpine 的公钥进去，提权走 doas</text>
+    <rect x="40" y="520" width="840" height="86" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <circle cx="84" cy="563" r="20" fill="#1D4ED8"/>
+    <text x="84" y="569" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">5</text>
+    <text x="120" y="556" fill="#0F172A" font-size="18" font-weight="700">sing-box 1.14.9</text>
+    <text x="120" y="584" fill="#334155" font-size="15">OpenRC 服务。VLESS Reality Vision，TCP 443，SNI www.microsoft.com</text>
+    <rect x="40" y="622" width="840" height="86" rx="16" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <circle cx="84" cy="665" r="20" fill="#1D4ED8"/>
+    <text x="84" y="671" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">6</text>
+    <text x="120" y="658" fill="#0F172A" font-size="18" font-weight="700">客户端</text>
+    <text x="120" y="686" fill="#334155" font-size="15">Clash Verge（Mihomo）和小火箭都能直接用这条 VLESS</text>
+  </g>
+</svg>

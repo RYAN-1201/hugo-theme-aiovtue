@@ -8,7 +8,13 @@
 <meta name="sakura-signature-script" content="{{ `/signature/signature.js` | relURL }}">
 {{- end -}}
 {{- $favicon := .Site.Params.favicon | default `/favicon.png` -}}
-<link rel="icon" href="{{ $favicon | relURL }}" type="image/png">
+{{- $faviconType := "image/png" -}}
+{{- if or (hasSuffix $favicon ".jpg") (hasSuffix $favicon ".jpeg") -}}
+  {{- $faviconType = "image/jpeg" -}}
+{{- end -}}
+<link rel="icon" href="{{ $favicon | relURL }}" type="{{ $faviconType }}">
+<link rel="apple-touch-icon" href="/hero/avatar.jpg">
+<link rel="manifest" href="/site.webmanifest">
 {{- partial "loader-head.html" . -}}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else if eq .Kind "404" }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
@@ -23,6 +29,9 @@
 {{- end -}}
 {{- if not (hasPrefix $ogImage "http") }}{{ $ogImage = $ogImage | absURL }}{{ end -}}
 <meta name="description" content="{{ $desc }}">
+{{- with .Site.Params.keywords -}}
+<meta name="keywords" content="{{ . }}">
+{{- end -}}
 {{- with .Site.Params.pjax -}}
 {{- if .enable -}}
 <meta name="sakura-pjax" content="1" data-fade="{{ default 200 .fadeDuration }}" data-mount-delay="{{ default 120 .mountDelay }}" data-loader="{{ if isset . `loader` }}{{ if .loader }}1{{ else }}0{{ end }}{{ else }}1{{ end }}">
@@ -65,6 +74,7 @@
 {{ if .IsHome }}<style>:root{--sakura-hero-placeholder:#fafafa;--sakura-hero-placeholder-from:#f5f5f5;--sakura-hero-placeholder-to:#fff}html.dark{--sakura-hero-placeholder:#e8e8e8;--sakura-hero-placeholder-from:#ececec;--sakura-hero-placeholder-to:#e0e0e0}html.is-home,html.is-home body{background:var(--sakura-hero-placeholder)}html.dark.is-home,html.dark.is-home body{background:#1a1a1a}</style>{{ end }}
 <link rel="stylesheet" href="{{ "fonts/lxgw-wenkai-screen/style.css" | relURL }}">
 {{ $css := resources.Get "css/main.scss" | css.Sass | minify | fingerprint }}
+<link rel="preload" as="style" href="{{ $css.RelPermalink }}">
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
 {{- partial "hero-grid-style.html" . -}}
 {{- partial "page-styles.html" . -}}
