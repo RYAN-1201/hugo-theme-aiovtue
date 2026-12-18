@@ -2,7 +2,7 @@
 title: "阿里云新加坡+香港抢占式 ECS 实操：从 Alpine 3.25 到 sing-box Reality 避坑记录"
 description: "今天把新加坡和香港两台抢占式 ECS 跑通了。Alpine 3.25 加 sing-box VLESS Reality，中间踩了三个坑，顺便把价格和测速记下来。"
 date: 2026-12-18T09:00:00+08:00
-lastmod: 2026-12-18T09:00:00+08:00
+lastmod: 2026-12-18T09:20:00+08:00
 cover: "/hero/hero-1.jpg"
 categories:
   - 随笔
@@ -24,6 +24,10 @@ draft: false
 
 CDT 在非大陆地域是共用的，每月有 200 GB 免费出站流量。超了就按量走，建议自己设个流量告警，别月底才发现。
 
+这是 CDT 云数据传输的控制台截图。账号名已经遮掉了。
+
+![CDT 云数据传输概览](/images/aliyun-ecs-reality/shots/01-cdt-overview.png)
+
 ### 整体怎么走
 
 图先放这，后面按这个顺序说。
@@ -32,11 +36,29 @@ CDT 在非大陆地域是共用的，每月有 200 GB 免费出站流量。超�
 
 镜像我用的是自定义 Alpine 3.25，格式 QCOW2，启动方式 BIOS。先丢到同地域的私有 OSS，再导入成自定义镜像。桶名别写进文章，这里就叫 `<OSS_BUCKET>`，地域用 `<REGION_ID>`。
 
+香港这边导入后的自定义镜像就是 alpine-3.25。镜像 ID 和名称里能对上身份的部分已经遮掉。
+
+![香港自定义镜像 alpine-3.25](/images/aliyun-ecs-reality/shots/02-custom-image-hk.png)
+
 安全组只放行 TCP 22、TCP 443 和 ICMP。3389 别开，这台机器也没有远程桌面这回事。
+
+香港购买页上，当前配置的市场价格是 ¥0.005528/时。安全组这边开的是远程登录和 443 相关规则。Workbench 远程连接的来源网段我遮掉了。
+
+![香港抢占式购买配置，时价 ¥0.005528](/images/aliyun-ecs-reality/shots/03-purchase-hk.png)
+
+买完之后两台都在跑。下面两张是控制台截图，实例 ID 和 IP 都遮了。新加坡那张上面还盖着安全防护权益的弹窗。
+
+![新加坡实例](/images/aliyun-ecs-reality/shots/04-sg-instance.png)
+
+![香港实例详情](/images/aliyun-ecs-reality/shots/05-hk-instance.png)
 
 机器买下来之后，我是在阿里云 Cloud Shell（`shell.aliyun.com`）里写的 cloud-init `user-data`，把 SSH 公钥塞进去。写完记得**普通停机**。节省停机会把公网 IP 收走，后面全乱。停好了再换系统盘，换成 1 GiB 的这块 Alpine 3.25 自定义镜像。
 
 这里有个界面坑：换盘时容量默认会跳回 20 GiB，得手动改回 1 GiB。换完之后根分区能用的空间大概 836 MiB，小是小，跑 sing-box 够了。
+
+更换操作系统时选 alpine-3.25，系统盘默认就显示 20 GiB，别直接确认。这张也是控制台截图，实例 ID 和公网 IP 已经遮掉。
+
+![更换操作系统，系统盘默认 20 GiB](/images/aliyun-ecs-reality/shots/06-replace-os.png)
 
 协议我选的是 `sing-box`，`VLESS + Reality + Vision`，走 TCP 443。SNI 用 `www.microsoft.com`，fingerprint 用 `chrome`。不用自己的域名，也不用申请证书。Clash Verge（Mihomo）和小火箭都能直接吃。
 
@@ -147,6 +169,10 @@ ssh -i <私钥路径> alpine@<PUBLIC_IP>
 
 要装包、改配置，前面加 `doas`。这样更干净，也没必要专门给 root 开门。
 
+下面这张不是屏幕截图，是按这次实操的命令输出整理出来的终端图。root 登录被拒，换成 alpine 能进去，再用 `doas` 提权。
+
+![根据实操输出整理：root 被锁定，改用 alpine](/images/aliyun-ecs-reality/shots/07-root-ssh-denied.png)
+
 **坑 2：`qrencode` 这个包名没了。**
 
 我想给小火箭出个二维码，按老教程 `apk add qrencode`，仓库里找不到。Alpine 3.25 包名换了，装这个：
@@ -156,6 +182,10 @@ doas apk add libqrencode-tools
 ```
 
 装完就有 `/usr/bin/qrencode`。二维码和节点链接一样，等于密码，别截图发到群里。
+
+这张也是按实操记录整理的终端图，不是控制台截图。Alpine 3.25 里二维码工具要装 `libqrencode-tools`。
+
+![根据实操记录整理：二维码工具包名是 libqrencode-tools](/images/aliyun-ecs-reality/shots/09-qrencode-package.png)
 
 **坑 3：仓库里的 sing-box 1.13.21 做 Reality 服务端握手是坏的。**
 
@@ -184,6 +214,10 @@ doas rc-service daodao-node restart
 ```
 
 重启完就通了，没有再改配置。
+
+换完之后的状态也整理成了终端图，不是截图。系统是 Alpine 3.25.0，跑着的是 sing-box 1.14.9，服务已启动并监听 443。仓库里换下来的旧版备份是 1.13.21。
+
+![根据实操输出整理：Alpine 3.25 与 sing-box 1.14.9](/images/aliyun-ecs-reality/shots/08-singbox-version.png)
 
 ### 新加坡和香港比了一下
 
